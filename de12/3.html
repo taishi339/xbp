@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <!-- ⑥↓タイトルを変えてみよう -->
+    <title>たいしxbp</title>
+    <!--  <link rel="stylesheet" href="./css/style.css"> -->
+    <!-- h1.htmlからある行をコピペしてくればOK -->
+</head><h1>横浜の一週間の天気を出そう</h1><head>
+    <body>
+
+    <div class="box">
+
+        <h1>一週間の天気を理解しよう</h1>
+        <p>一週間の天気を事前に調べよう</p>
+
+        <h2>どんなプログラム</h2>
+        <p>
+           一週間の天気がわかるのと、最高気温、最低気温がわかるプログラム 
+            
+        </p>
+ <h2>このプログラムの工夫</h2>
+        <p>
+            今回のプログラムでは、APIを利用して天気情報を自動で取得できるように工夫しました。また、横浜市の緯度と経度を指定することで、特定の地域の天気を調べられるようにしました。さらに、天気コードを日本語に変換し、最高気温と最低気温も一緒に表示することで、誰でも簡単に1週間の天気を確認できるようにしました。
+        </p>
+  <section>
+<h2>天気コード↓</h2>
+
+<pre><code>
+    
+import requests
+
+# 横浜市の位置情報
+url = "https://api.open-meteo.com/v1/forecast"
+
+params = {
+    "latitude": 35.4437,
+    "longitude": 139.6380,
+    "daily": "weather_code,temperature_2m_max,temperature_2m_min",
+    "forecast_days": 7,
+    "timezone": "Asia/Tokyo"
+}
+
+# APIから天気情報を取得
+response = requests.get(url, params=params)
+data = response.json()
+
+# 天気コードを日本語に変換
+weather = {
+    0: "快晴",
+    1: "晴れ",
+    2: "晴れ時々曇り",
+    3: "曇り",
+    45: "霧",
+    48: "霧",
+    51: "小雨",
+    53: "小雨",
+    55: "小雨",
+    61: "雨",
+    63: "雨",
+    65: "大雨",
+    71: "雪",
+    73: "雪",
+    75: "大雪",
+    80: "にわか雨",
+    81: "にわか雨",
+    82: "強いにわか雨",
+    95: "雷雨"
+}
+
+# 7日間の天気を表示
+daily = data["daily"]
+
+print("神奈川県横浜市の7日間の天気予報")
+print("--------------------------")
+
+for i in range(7):
+    date = daily["time"][i]
+    code = daily["weather_code"][i]
+    max_temp = daily["temperature_2m_max"][i]
+    min_temp = daily["temperature_2m_min"][i]
+
+    print("日付:", date)
+    print("天気:", weather.get(code, "その他"))
+    print("最高気温:", max_temp, "℃")
+    print("最低気温:", min_temp, "℃")
+    print("--------------------------")
+
+
+
+</code></pre>
+</section>    
+
+        
