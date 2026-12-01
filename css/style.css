@@ -52,3 +52,158 @@ span.blackback{
     color: #efefef;
 }
 
+/* ========== Instagram-inspired home page ========== */
+body.instagram-home {
+    --ig-ink: #fbf8ff;
+    --ig-purple: #c17aeb;
+    --ig-pink: #ff78ad;
+    --ig-orange: #ff665a;
+    --ig-yellow: #ffd16b;
+    min-height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 44px max(20px, calc((100vw - 900px) / 2)) 72px;
+    color: var(--ig-ink);
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    background-color: #0b0a10;
+    background-image:
+        radial-gradient(ellipse at 10% 12%, rgba(252, 176, 69, .15), transparent 30rem),
+        radial-gradient(ellipse at 91% 30%, rgba(225, 48, 108, .17), transparent 32rem),
+        radial-gradient(ellipse at 60% 100%, rgba(131, 58, 180, .2), transparent 36rem);
+}
+
+.instagram-home logotohome {
+    display: inline-flex;
+    margin-bottom: 36px;
+    padding: 4px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--ig-yellow), var(--ig-orange), var(--ig-pink), var(--ig-purple));
+    box-shadow: 0 8px 26px rgba(131, 58, 180, .32);
+}
+
+.instagram-home logotohome img {
+    display: block;
+    width: 62px;
+    height: 62px;
+    border: 3px solid #fff;
+    border-radius: 16px;
+    transition: transform .2s ease;
+}
+
+.instagram-home logotohome a:hover img {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+.instagram-home h1 {
+    position: relative;
+    margin: 0 0 30px;
+    padding: 28px 30px 34px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 24px;
+    color: var(--ig-ink);
+    background: rgba(24, 20, 30, .58);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .32);
+    font-family: Raleway, "M PLUS Rounded 1c", sans-serif;
+    font-size: clamp(3rem, 9vw, 5rem);
+    letter-spacing: .08em;
+    line-height: 1.2;
+    backdrop-filter: blur(12px);
+}
+
+.instagram-home h1::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--ig-yellow), var(--ig-orange), var(--ig-pink), var(--ig-purple));
+    content: "";
+}
+
+.instagram-home h2 {
+    margin: 0 0 22px;
+    padding-left: 13px;
+    border-left: 4px solid var(--ig-pink);
+    color: var(--ig-purple);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+.instagram-home ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: home-link;
+}
+
+.instagram-home li {
+    counter-increment: home-link;
+}
+
+.instagram-home li a {
+    display: flex;
+    min-height: 82px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 18px;
+    color: var(--ig-ink);
+    background: rgba(23, 19, 29, .62);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    backdrop-filter: blur(12px);
+}
+
+.instagram-home li a::before {
+    content: counter(home-link, decimal-leading-zero);
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ig-orange), var(--ig-pink), var(--ig-purple));
+    font-family: Raleway, sans-serif;
+    font-size: .82rem;
+}
+
+.instagram-home li a::after {
+    content: "↗";
+    margin-left: auto;
+    color: var(--ig-pink);
+    font-size: 1.1rem;
+}
+
+.instagram-home li a:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 120, 173, .55);
+    box-shadow: 0 14px 30px rgba(131, 58, 180, .3);
+}
+
+.instagram-home li a:focus-visible,
+.instagram-home logotohome a:focus-visible {
+    outline: 3px solid var(--ig-pink);
+    outline-offset: 5px;
+}
+
+@media (max-width: 520px) {
+    body.instagram-home {
+        padding: 28px 18px 52px;
+    }
+
+    .instagram-home h1 {
+        padding: 22px 20px 28px;
+    }
+}
+
