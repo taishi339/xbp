@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>作品紹介 | デジタルファブリケーション</title>
+    <link rel="shortcut icon" href="./images/xbp.ico">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+            color: #262626;
+            background: #fafafa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .topbar {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(20px, calc((100% - 935px) / 2));
+            background: #fff;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: inherit;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .brand img {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .topbar-label {
+            color: #737373;
+            font-size: 13px;
+        }
+
+        main {
+            width: min(100% - 32px, 620px);
+            margin: 38px auto;
+        }
+
+        .post {
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 10px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #feda75, #fa7e1e, #d62976, #962fbf);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .account-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .account-caption {
+            margin-top: 2px;
+            color: #737373;
+            font-size: 12px;
+        }
+
+        .post-content {
+            padding: 4px 20px 24px;
+        }
+
+        .title-frame {
+            margin: 12px 0 26px;
+            padding: 16px;
+            border: 2px solid #d62976;
+            border-radius: 8px;
+            background: #fffafd;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .title-input,
+        .reason-input {
+            width: 100%;
+            border: 1px solid #dbdbdb;
+            border-radius: 6px;
+            background: #fff;
+            color: #262626;
+            font: inherit;
+        }
+
+        .title-input {
+            padding: 12px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .title-input::placeholder,
+        .reason-input::placeholder {
+            color: #a8a8a8;
+        }
+
+        .section-title {
+            margin: 0 0 10px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .reason-section {
+            margin-bottom: 26px;
+        }
+
+        .reason-input {
+            min-height: 150px;
+            padding: 13px;
+            line-height: 1.8;
+            resize: vertical;
+        }
+
+        .photo-section {
+            margin-bottom: 14px;
+        }
+
+        .upload-area {
+            display: grid;
+            min-height: 190px;
+            place-items: center;
+            padding: 22px;
+            border: 1px dashed #c7c7c7;
+            border-radius: 8px;
+            background: #fcfcfc;
+            text-align: center;
+        }
+
+        .upload-area p {
+            margin: 0 0 12px;
+            color: #737373;
+            font-size: 13px;
+        }
+
+        .upload-button {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 6px;
+            background: #0095f6;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .upload-button:hover {
+            background: #1877f2;
+        }
+
+        .photo-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        .photo-input:focus-visible + .upload-button {
+            outline: 2px solid #262626;
+            outline-offset: 3px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .photo-grid:empty {
+            display: none;
+        }
+
+        .photo-grid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 6px;
+            background: #f0f0f0;
+            object-fit: cover;
+        }
+
+        .help-text {
+            margin: 10px 0 0;
+            color: #737373;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #737373;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #262626;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .topbar {
+                height: 56px;
+                padding: 0 16px;
+            }
+
+            main {
+                width: 100%;
+                margin: 18px auto;
+            }
+
+            .post {
+                border-right: 0;
+                border-left: 0;
+                border-radius: 0;
+            }
+
+            .post-content {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="../index.html">
+            <img src="./images/0_XBlogo.png" alt="">
+            <span>デジタルファブリケーション</span>
+        </a>
+        <span class="topbar-label">作品紹介</span>
+    </header>
+
+    <main>
+        <article class="post">
+            <div class="post-header">
+                <div class="avatar" aria-hidden="true">XB</div>
+                <div>
+                    <div class="account-name">my_creation</div>
+                    <div class="account-caption">ものづくりの記録</div>
+                </div>
+            </div>
+
+            <div class="post-content">
+                <section class="title-frame" aria-labelledby="title-label">
+                    <label class="field-label" id="title-label" for="work-title">作品タイトル</label>
+                    <input class="title-input" id="work-title" type="text" placeholder="電車でも人目を気にしない自分だけの世界">
+                </section>
+
+                <section class="reason-section" aria-labelledby="reason-title">
+                    <h1 class="section-title" id="reason-title">この作品を作った理由</h1>
+                    <label class="field-label" for="creation-reason">制作に至ったきっかけや、作りたいと思った理由。反省点。また製作に使用したもの</label>
+                    <textarea class="reason-input" id="creation-reason" placeholder="自分たちの班では、電車の隅っこの席は人を安心させ、ニーズが高いことに注目して、それを満たす方法を考えました。そこで、隅っこでなくても安心させる方法はないかということに着眼点を当ててこのような作品を作りました。隅っこに座る人は基本ゆっくり寝たい寄りかかりたい＝安心したい　ということではないかと話しあい、目も隠れて耳も隠れたら安心すると話し合い、協力してくれてこのアイデアが浮かびました。反省点としては、耳が隠れるところに突起型のスポンジを取り付けるべきだったと思いました。そうすれば耳にフィットしてより音を遮断できると考えたからです。使用した機材は3dプリンターです。"></textarea>
+                </section>
+
+                <section class="photo-section" aria-labelledby="photo-title">
+                    <h2 class="section-title" id="photo-title">完成した作品の写真</h2>
+                    <div class="upload-area">
+                        <div>
+                     <img src="./images/スクリーンショット 2026-12-14 162310.png"width="40%">
+                     <img src="./images/スクリーンショット 2026-12-14 162243.png"width="40%">        
+                        </div>
+                    </div>
+                    <div class="photo-grid" id="photo-preview" aria-live="polite"></div>
+                    
+                </section>
+            </div>
+        </article>
+        <a class="back-link" href="./index.html">← デジタルファブリケーションに戻る</a>
+    </main>
+
+    <script>
+        const photoInput = document.getElementById("work-photos");
+        const photoPreview = document.getElementById("photo-preview");
+        const previewUrls = [];
+
+        photoInput.addEventListener("change", () => {
+            previewUrls.forEach((url) => URL.revokeObjectURL(url));
+            previewUrls.length = 0;
+            photoPreview.replaceChildren();
+
+            Array.from(photoInput.files).forEach((file) => {
+                if (!file.type.startsWith("image/")) {
+                    return;
+                }
+
+                const image = document.createElement("img");
+                const url = URL.createObjectURL(file);
+                previewUrls.push(url);
+                image.src = url;
+                image.alt = "選択した作品の写真";
+                photoPreview.appendChild(image);
+            });
+        });
+    </script>
+</body>
+</html>
